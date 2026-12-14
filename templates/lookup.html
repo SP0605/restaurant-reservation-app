@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<div class="card">
+ <h1>My bookings</h1>
+ <p class="sub">Enter the phone number you booked with.</p>
+ <form method="get" style="display:flex;gap:10px">
+  <input name="phone" inputmode="tel" placeholder="9876543210" value="{{ phone }}" required style="margin:0">
+  <button type="submit">Find</button>
+ </form>
+</div>
+{% if phone %}
+<div class="card scroll">
+ {% if rows %}
+ <table>
+  <tr><th>#</th><th>Date</th><th>Time</th><th>Guests</th><th>Table</th><th>Status</th><th></th></tr>
+  {% for r in rows %}
+  <tr>
+   <td>{{ r['reservation_id'] }}</td><td>{{ r['reservation_date'] }}</td><td>{{ r['reservation_time'] }}</td>
+   <td>{{ r['party_size'] }}</td><td>{{ r['table_number'] }} ({{ r['location'] }})</td><td>{{ r['status'] }}</td>
+   <td>{% if r['status']=='Confirmed' and r['reservation_date']>=today %}
+    <form method="post" action="{{ url_for('cancel', rid=r['reservation_id']) }}" style="margin:0">
+     <input type="hidden" name="phone" value="{{ phone }}">
+     <button class="ghost" type="submit">Cancel</button>
+    </form>{% endif %}</td>
+  </tr>
+  {% endfor %}
+ </table>
+ {% else %}<p class="sub" style="margin:0">No bookings found for that number.</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Booking confirmed{% endblock %}
+{% block content %}
+<div class="card">
+ <h1>You're booked, {{ r['name'] }}</h1>
+ <p class="sub">Reservation #{{ r['reservation_id'] }} is confirmed.</p>
+ <table>
+  <tr><th>Date</th><td>{{ r['reservation_date'] }}</td></tr>
+  <tr><th>Time</th><td>{{ r['reservation_time'] }}</td></tr>
+  <tr><th>Guests</th><td>{{ r['party_size'] }}</td></tr>
+  <tr><th>Table</th><td>{{ r['table_number'] }} ({{ r['location'] }})</td></tr>
+  {% if r['special_requests'] %}<tr><th>Requests</th><td>{{ r['special_requests'] }}</td></tr>{% endif %}
+ </table>
+ <p class="sub" style="margin-top:16px">Need to change it? Find it under <a href="{{ url_for('lookup') }}">My bookings</a> with your phone number.</p>
+ <a class="btn" href="{{ url_for('index') }}">Make another booking</a>
+</div>
+{% endblock %}

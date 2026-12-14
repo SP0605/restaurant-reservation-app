@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Staff view{% endblock %}
+{% block content %}
+<div class="card scroll">
+ <h1>Upcoming reservations</h1>
+ <table>
+  <tr><th>#</th><th>Date</th><th>Time</th><th>Customer</th><th>Phone</th><th>Table</th><th>Guests</th><th>Requests</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r['reservation_id'] }}</td><td>{{ r['reservation_date'] }}</td><td>{{ r['reservation_time'] }}</td>
+  <td>{{ r['customer'] }}</td><td>{{ r['phone'] }}</td><td>{{ r['table_number'] }} ({{ r['location'] }})</td>
+  <td>{{ r['party_size'] }}</td><td>{{ r['special_requests'] or '' }}</td></tr>
+  {% else %}<tr><td colspan="8">No upcoming reservations.</td></tr>
+  {% endfor %}
+ </table>
+</div>
+{% endblock %}
